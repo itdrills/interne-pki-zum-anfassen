@@ -1,0 +1,15 @@
+apiVersion: trust.cert-manager.io/v1alpha1
+kind: Bundle
+metadata:
+  name: passamt-root
+spec:
+  sources:
+    - configMap:
+        name: passamt-root-quelle
+        key: root.crt
+  target:
+    configMap:
+      key: root.crt
+    namespaceSelector:
+      matchLabels:
+        passamt: "ja"

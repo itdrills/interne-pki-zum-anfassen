@@ -1,0 +1,21 @@
+[Unit]
+Description=Passamt (step-ca)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=step
+Group=step
+Environment=STEPPATH=/etc/step-ca
+ExecStart=/usr/bin/step-ca /etc/step-ca/config/ca.json --password-file /etc/step-ca/secrets/passamt.txt
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ReadWritePaths=/etc/step-ca/db
+
+[Install]
+WantedBy=multi-user.target

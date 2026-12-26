@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: besucher
+spec:
+  containers:
+    - name: curl
+      image: curlimages/curl:8.16.0
+      command: ["sleep", "infinity"]
+      volumeMounts:
+        - name: root
+          mountPath: /etc/passamt
+  volumes:
+    - name: root
+      configMap:
+        name: passamt-root

@@ -1,0 +1,19 @@
+{
+  "root": "/etc/step-ca/certs/root.crt",
+  "crt": "/etc/step-ca/certs/passamt.crt",
+  "key": "/etc/step-ca/secrets/passamt.key",
+  "address": ":9000",
+  "dnsNames": ["ca.internal"],
+  "logger": {"format": "text"},
+  "db": {
+    "type": "badgerv2",
+    "dataSource": "/etc/step-ca/db"
+  },
+  "authority": {
+    "provisioners": []
+  },
+  "tls": {
+    "minVersion": 1.2,
+    "maxVersion": 1.3
+  }
+}

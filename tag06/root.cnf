@@ -1,0 +1,13 @@
+[req]
+prompt             = no
+distinguished_name = name
+x509_extensions    = root_ca
+
+[name]
+O  = Labor Passamt
+CN = Passamt Root CA
+
+[root_ca]
+basicConstraints     = critical, CA:TRUE
+keyUsage             = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
